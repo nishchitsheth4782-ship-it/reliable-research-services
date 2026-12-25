@@ -16,9 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-16">
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white p-4 sm:p-5 rounded-3xl shadow-2xl border border-slate-200 inline-block">
-              <Logo size="md" layout="vertical" showTagline={true} />
-            </div>
+            <Logo size="md" />
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
               Marketing & Digital Solutions Agency. Practical digital solutions, AI-assisted websites, book writing, WhatsApp marketing, and automation tools.
             </p>
