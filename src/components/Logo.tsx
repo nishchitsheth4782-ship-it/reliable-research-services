@@ -5,13 +5,19 @@ interface LogoProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
-export const Logo: React.FC<LogoProps> = ({ className = '' }) => {
+export const Logo: React.FC<LogoProps> = ({ className = '', size = 'sm' }) => {
+  const heights = {
+    sm: 'h-8 sm:h-10',
+    md: 'h-10 sm:h-12',
+    lg: 'h-12 sm:h-15',
+  }[size || 'sm'];
+
   return (
-    <div className={`inline-flex items-center justify-center bg-white px-3.5 py-1.5 rounded-lg shadow-md border border-slate-300 select-none shrink-0 w-auto max-w-[240px] ${className}`}>
+    <div className={`inline-flex items-center justify-center bg-white px-3 py-1.5 rounded-lg shadow-md border border-slate-300 select-none shrink-0 ${className}`}>
       <img
-        src="/assets/aistudio/Reliable_Research_Services_Logo_750c8682.png"
+        src="/assets/aistudio/Analysis_output_1_e49dbe3b.png"
         alt="Reliable Research Services - Research with Reliability"
-        className="h-10 sm:h-12 w-auto object-contain block"
+        className={`${heights} w-auto object-contain block`}
       />
     </div>
   );

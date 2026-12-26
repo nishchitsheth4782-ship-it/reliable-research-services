@@ -17,6 +17,18 @@ export const WhatsAppBubble: React.FC = () => {
     setIsOpen(false);
   };
 
+  const greetingMessage = `Hello! 👋 Welcome to Reliable Research Services.
+
+Thank you for connecting with us!
+
+We are here to help you bring your ideas to life through our services:
+
+📚 Book Writing & Publishing – From writing and editing to book cover design and publishing assistance.
+
+🌐 AI-Assisted Website Development – Professional, modern and AI-powered websites tailored to your needs.
+
+How can we help you today? Feel free to share your requirements, and our team will be happy to assist you! 😊`;
+
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
       {/* Chat Popup Box */}
@@ -46,12 +58,12 @@ export const WhatsAppBubble: React.FC = () => {
           </div>
 
           {/* Body / Chat Transcript */}
-          <div className="p-4 bg-slate-950/60 max-h-72 overflow-y-auto space-y-3 text-xs sm:text-sm">
-            <div className="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl rounded-tl-sm text-slate-200 shadow-sm max-w-[85%]">
-              <p className="font-semibold text-emerald-400 mb-1 flex items-center gap-1">
+          <div className="p-4 bg-slate-950/60 max-h-80 overflow-y-auto space-y-3 text-xs sm:text-sm">
+            <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl rounded-tl-sm text-slate-200 shadow-sm max-w-[92%] leading-relaxed whitespace-pre-line">
+              <p className="font-semibold text-emerald-400 mb-2 flex items-center gap-1">
                 <Sparkles className="w-3.5 h-3.5" /> Nishchit Sheth & Team
               </p>
-              Hello! 👋 Welcome to Reliable Research Services. How can we help you with your digital solutions, website, or WhatsApp marketing today?
+              {greetingMessage}
             </div>
           </div>
 

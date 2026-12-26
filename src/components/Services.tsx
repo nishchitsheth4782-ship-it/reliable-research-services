@@ -1,5 +1,5 @@
 import React from 'react';
-import { Globe, BookOpen, MessageSquareText, Cpu, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Globe, BookOpen, MessageSquareText, Cpu, Sparkles, Bot, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 interface ServicesProps {
   onOpenContact: (defaultService: string) => void;
@@ -59,6 +59,32 @@ export const Services: React.FC<ServicesProps> = ({ onOpenContact }) => {
       iconColor: 'text-teal-400',
       borderColor: 'border-teal-500/30 hover:border-teal-500/60',
     },
+    {
+      id: 'ai-copywriting',
+      number: '05',
+      title: 'AI Content & SEO Copywriting',
+      description: 'Engaging website copy, blog articles, and keyword-optimized content crafted to elevate your online visibility.',
+      suitableFor: ['SEO optimization', 'Blog writing', 'Landing page copy', 'Brand messaging', 'Content strategy'],
+      ctaText: 'Discuss Content Strategy',
+      serviceName: 'AI Content & SEO Copywriting',
+      icon: Sparkles,
+      gradient: 'from-purple-500/20 to-pink-500/5',
+      iconColor: 'text-purple-400',
+      borderColor: 'border-purple-500/30 hover:border-purple-500/60',
+    },
+    {
+      id: 'ai-chatbots',
+      number: '06',
+      title: 'Custom AI Chatbots & Assistants',
+      description: 'Tailored conversational AI chat assistants integrated into your website to capture leads and support customers 24/7.',
+      suitableFor: ['Customer support', 'Lead generation', 'FAQ automation', 'Custom trained bots', '24/7 engagement'],
+      ctaText: 'Discuss AI Chatbots',
+      serviceName: 'Custom AI Chatbots',
+      icon: Bot,
+      gradient: 'from-emerald-500/25 to-teal-500/5',
+      iconColor: 'text-emerald-400',
+      borderColor: 'border-emerald-500/30 hover:border-emerald-500/60',
+    },
   ];
 
   return (
@@ -76,7 +102,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenContact }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((svc) => {
             const IconComp = svc.icon;
             return (

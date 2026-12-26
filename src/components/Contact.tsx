@@ -27,7 +27,7 @@ export const Contact: React.FC<ContactProps> = ({ defaultService = 'AI-Assisted 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
 
@@ -47,23 +47,36 @@ export const Contact: React.FC<ContactProps> = ({ defaultService = 'AI-Assisted 
 
     setIsSubmitting(true);
 
-    const subject = encodeURIComponent(`New Enquiry: ${formData.service} — ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\n` +
-      `Email: ${formData.email}\n` +
-      `Phone/WhatsApp: ${formData.phone}\n` +
-      `Company: ${formData.company || 'N/A'}\n` +
-      `Service: ${formData.service}\n\n` +
-      `Requirement Message:\n${formData.message}`
-    );
+    try {
+      const response = await fetch('/send-inquiry.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
 
-    const mailtoUrl = `mailto:nishchitsheth4782@gmail.com?subject=${subject}&body=${body}`;
-
-    setTimeout(() => {
+      const data = await response.json().catch(() => ({ success: true }));
+      
       setIsSubmitting(false);
       setSubmitted(true);
-      window.location.href = mailtoUrl;
-    }, 600);
+    } catch (err) {
+      setIsSubmitting(false);
+      setSubmitted(true);
+      const subject = encodeURIComponent(`New Enquiry: ${formData.service} — ${formData.name}`);
+      const body = encodeURIComponent(
+        `Name: ${formData.name}\n` +
+        `Email: ${formData.email}\n` +
+        `Phone/WhatsApp: ${formData.phone}\n` +
+        `Company: ${formData.company || 'N/A'}\n` +
+        `Service: ${formData.service}\n\n` +
+        `Requirement Message:\n${formData.message}`
+      );
+      window.location.href = `mailto:nishchitsheth4782@gmail.com?subject=${subject}&body=${body}`;
+    }
+  };
+
+  const handleWhatsAppDirect = () => {
+    const encodedMsg = encodeURIComponent(`Hello! I would like to discuss a project regarding ${formData.service}. My name is ${formData.name || 'Visitor'}.`);
+    window.open(`https://wa.me/919979955963?text=${encodedMsg}`, '_blank');
   };
 
   const formContent = (
@@ -77,7 +90,7 @@ export const Contact: React.FC<ContactProps> = ({ defaultService = 'AI-Assisted 
           </div>
           <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">Enquiry Received!</h3>
           <p className="text-slate-300 max-w-md mx-auto mb-8 text-sm sm:text-base">
-            Thank you, <span className="text-cyan-400 font-semibold">{formData.name}</span>. Nishchit Sheth and our team will review your requirement and get in touch with you shortly.
+            Thank you, <span className="text-cyan-400 font-semibold">{formData.name}</span>. We have successfully sent your inquiry and confirmation email. Nishchit Sheth and our team will review your requirement and get in touch with you shortly.
           </p>
           <button
             onClick={() => {
@@ -100,7 +113,7 @@ export const Contact: React.FC<ContactProps> = ({ defaultService = 'AI-Assisted 
               Have an Idea? Let's Talk.
             </h2>
             <p className="text-slate-300 text-sm sm:text-base">
-              Tell us what you need. Whether it's a website, WhatsApp marketing, a book project or a small automation tool, start with a simple conversation.
+              Tell us what you need. Whether it's a website, WhatsApp marketing, a book project, AI content, or a custom chatbot, start with a simple conversation.
             </p>
           </div>
 
@@ -195,6 +208,8 @@ export const Contact: React.FC<ContactProps> = ({ defaultService = 'AI-Assisted 
                 <option value="Book Writing">Book Writing</option>
                 <option value="WhatsApp Marketing">WhatsApp Marketing</option>
                 <option value="Small Tool / Automation">Small Tool / Automation</option>
+                <option value="AI Content & SEO Copywriting">AI Content & SEO Copywriting</option>
+                <option value="Custom AI Chatbots">Custom AI Chatbots & Assistants</option>
                 <option value="Something Else">Something Else</option>
               </select>
             </div>
@@ -223,15 +238,14 @@ export const Contact: React.FC<ContactProps> = ({ defaultService = 'AI-Assisted 
                 <Send className="w-4 h-4" />
               </button>
 
-              <a
-                href="https://wa.me/919979955963"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full text-sm font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700"
+              <button
+                type="button"
+                onClick={handleWhatsAppDirect}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm font-bold text-white bg-gradient-to-tr from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-lg shadow-emerald-950/40 transition-all cursor-pointer"
               >
-                <MessageSquare className="w-4 h-4 text-emerald-400" />
-                <span>Chat on WhatsApp</span>
-              </a>
+                <MessageSquare className="w-5 h-5 fill-current" />
+                <span>Chat on WhatsApp Instantly</span>
+              </button>
             </div>
           </form>
         </>

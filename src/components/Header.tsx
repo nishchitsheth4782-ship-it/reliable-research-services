@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenContact }) => 
           className="focus:outline-none group text-left cursor-pointer transition-transform hover:scale-[1.01]"
           title="Reliable Research Services - Home"
         >
-          <Logo />
+          <Logo size="sm" />
         </button>
 
         {/* Desktop Navigation */}
